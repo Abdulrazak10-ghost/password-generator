@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Password Generator</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Generate a <br><span>Strong password</span></h1>
+
+        <div class="display">
+            <input type="text" id="password" placeholder="password">
+            <img src="images/copy.png" alt="Copy" title="Copy Password">
+        </div>
+
+        <button onclick="createPassword()">
+            <img src="images/generate.png">Generate Password
+        </button>
+
+        <div class="save-section">
+            <h2>Save Password</h2>
+            <input type="text" id="username" placeholder="Enter username">
+            <button onclick="savePassword()">Save</button>
+
+            <h3>Saved Passwords</h3>
+            <ul id="savedList"></ul>
+        </div>
+    </div>
+
+    <script>
+        const passwordBox = document.getElementById("password");
+        const copyIcon = document.querySelector(".display img");
+        const length = 12;
+
+        const upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const lowerCase = "abcdefghijklmnopqrstuvwxyz";
+        const number = "0123456789";
+        const symbols = "!@#$%^&*()_+{}[]<>?/|";
+        const allChars = upperCase + lowerCase + number + symbols;
+
+        function createPassword() {
+            let password = "";
+            password += upperCase[Math.floor(Math.random() * upperCase.length)];
+            password += lowerCase[Math.floor(Math.random() * lowerCase.length)];
+            password += number[Math.floor(Math.random() * number.length)];
+            password += symbols[Math.floor(Math.random() * symbols.length)];
+
+            while (password.length < length) {
+                password += allChars[Math.floor(Math.random() * allChars.length)];
+            }
+
+            passwordBox.value = password;
+        }
+
+        copyIcon.addEventListener("click", () => {
+            passwordBox.select();
+            document.execCommand("copy");
+            alert("Password copied to clipboard!");
+        });
+
+        function savePassword() {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            if (!username || !password) {
+                alert("Please enter both username and password.");
+                return;
+            }
+
+            const saved = JSON.parse(localStorage.getItem("savedPasswords")) || {};
+
+            if (saved[username]) {
+                const overwrite = confirm("Username already exists. Overwrite?");
+                if (!overwrite) return;
+            }
+
+            saved[username] = password;
+            localStorage.setItem("savedPasswords", JSON.stringify(saved));
+            loadSavedPasswords();
+
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+        }
+
+        function loadSavedPasswords() {
+            const savedList = document.getElementById("savedList");
+            savedList.innerHTML = "";
+
+            const saved = JSON.parse(localStorage.getItem("savedPasswords")) || {};
+            for (let user in saved) {
+                const li = document.createElement("li");
+
+                const text = document.createElement("span");
+                text.textContent = `${user}: ${saved[user]}`;
+                li.appendChild(text);
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.style.marginLeft = "10px";
+                deleteBtn.onclick = () => {
+                    delete saved[user];
+                    localStorage.setItem("savedPasswords", JSON.stringify(saved));
+                    loadSavedPasswords();
+                };
+                li.appendChild(deleteBtn);
+
+                const editBtn = document.createElement("button");
+                editBtn.textContent = "Edit";
+                editBtn.style.marginLeft = "5px";
+                editBtn.onclick = () => {
+                    const newUsername = prompt("Edit username:", user);
+                    const newPassword = prompt("Edit password:", saved[user]);
+
+                    if (newUsername && newPassword) {
+                        delete saved[user];
+                        saved[newUsername] = newPassword;
+                        localStorage.setItem("savedPasswords", JSON.stringify(saved));
+                        loadSavedPasswords();
+                    }
+                };
+                li.appendChild(editBtn);
+
+                savedList.appendChild(li);
+            }
+        }
+
+        window.onload = function () {
+            loadSavedPasswords();
+        };
+    </script>
+</body>
+
+</html>

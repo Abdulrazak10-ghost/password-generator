@@ -1,0 +1,186 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #002339;
+    color: #fff;
+    line-height: 1.5;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    margin: 12% auto;
+    padding: 0 10px;
+}
+
+.container h1 {
+    font-weight: 500;
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.container h1 span {
+    color: #019f55;
+    border-bottom: 4px solid #019f55;
+    padding-bottom: 7px;
+}
+
+.display {
+    width: 100%;
+    margin: 50px 0 30px;
+    background: #fff;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 20px;
+    border-radius: 5px;
+}
+
+.display input {
+    border: none;
+    outline: none;
+    font-size: 24px;
+    flex: 1;
+    background: transparent;
+    color: #333;
+}
+
+.display img {
+    width: 30px;
+    cursor: pointer;
+}
+
+.container button {
+    border: none;
+    outline: none;
+    background: #019f55;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 26px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.container button:hover {
+    background: #017a42;
+}
+
+.container button img {
+    width: 38px;
+    margin-right: 10px;
+}
+
+.save-section {
+    padding: 16px;
+    background-color: #00304f;
+    border-radius: 8px;
+    color: #fff;
+    width: 100%;
+    margin-top: 50px;
+}
+
+.save-section input {
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-bottom: 10px;
+    width: calc(50% - 10px);
+}
+
+.save-section button {
+    padding: 12px 20px;
+    background-color: #019f55;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.save-section button:hover {
+    background-color: #017a42;
+}
+
+#savedList {
+    margin-top: 10px;
+    list-style-type: none;
+    padding-left: 0;
+}
+
+#savedList li {
+    background: #fff;
+    color: #333;
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#savedList li:hover {
+    background: #e0e0e0;
+}
+
+#savedList li .password {
+    display: none;
+    margin-top: 5px;
+    font-size: 14px;
+    color: #555;
+}
+
+@media (max-width: 600px) {
+    .container h1 {
+        font-size: 28px;
+    }
+
+    .display {
+        padding: 20px 10px;
+    }
+
+    .display input {
+        font-size: 16px;
+    }
+
+    .display img {
+        width: 20px;
+    }
+
+    .container button {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+
+    .container button img {
+        width: 24px;
+        margin-right: 8px;
+    }
+
+    .save-section input,
+    .save-section button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    #savedList li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #savedList button {
+        margin-top: 5px;
+    }
+}
